@@ -65,3 +65,11 @@ if omarchy-cmd-missing fprintd-list || ! fprintd-list "$USER" 2>/dev/null | grep
   sed -i 's/fingerprint:enabled = .*/fingerprint:enabled = false/' ~/.config/hypr/hyprlock.conf
 fi
 ```
+
+## Cursor Cloud specific instructions
+
+- The cloud VM runs Ubuntu, not Arch Linux. Scripts that call `pacman`, `yay`, `systemctl`, or Hyprland tools **cannot execute end-to-end**. Only syntax checking, linting, and logic-level review are feasible.
+- `shellcheck` is installed for linting: `shellcheck path/to/script.sh`
+- Syntax check all scripts: `find . -name "*.sh" -not -path "./.git/*" -type f -exec bash -n {} \;` and `find bin -type f -exec bash -n {} \;`
+- Set `OMARCHY_PATH=/workspace` before running any `omarchy-*` script that references `$OMARCHY_PATH`.
+- Some scripts are safe to run for testing logic (no Arch dependencies): `omarchy-state`, `omarchy-version-branch`.
